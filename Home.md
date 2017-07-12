@@ -2,6 +2,8 @@
 
 JConn is a TCP networking framework for Java. 
 
+Download- https://jggcomputers.ddns.net/repo/public/JConn/
+
 ## How to use
 
 For both client and server, import the JConn library into your project. Add the import statement import io.github.davidg95.jconn.*;
