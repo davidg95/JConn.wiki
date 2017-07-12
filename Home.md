@@ -16,14 +16,14 @@ public void testMethod(){
 This method will not take any parameters. To accept parameters, you annotated the method parameters using the @JConnParameter annotation-
 
 @JConnMethod("TEST")
-public void testMethod(@JConnParameter("MESSAGE")String message){
+public void testMethod(@JConnParameter("MESSAGE") String message){
 
 }
 
 This method will not return any reply to the client, to return a reply, simple change your method header to include a return value-
 
 @JConnMethod("TEST")
-public String testMethod(@JConnParameter("MESSAGE")String message){
+public String testMethod(@JConnParameter("MESSAGE") String message){
     return "Received " + message;
 }
 
