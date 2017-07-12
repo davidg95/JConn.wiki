@@ -35,4 +35,21 @@ The next thing you need to do is in the same class, preferably in the constructo
     }
 
 Where "PORT" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
+
+The next thing to do is to create a class that implements JConnListener or use the current class. You will then need to override 3 method onReceive(JConnData data), onConnectionDrop(JConnEvent event) and onConnectionReestablish(JConnEvent event)-
+
+    public class Server implements JConnListener{
+    
+        public void onReceive(JConnData data){
+            
+        }
+    
+        public void onConnectionDrop(JConnEvent event){
+        
+        }
+    
+        public void onConnectionReestablish(JConnEvent event){
+        
+        }
+    }
 ### Client
