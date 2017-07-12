@@ -8,6 +8,10 @@ Download- https://jggcomputers.ddns.net/repo/public/JConn/
 
 For both client and server, import the JConn library into your project. Add the import statement `import io.github.davidg95.jconn.*;`
 
+### Data Objects
+
+The `JConnData` class is used for wrapping data up and sending it from client to server or vice-versa. JConn data consists of a Flag which indicates what the receiving end should do with the data, and a list of parameters. The `JConnData.create()` method.
+
 ### Server
 You need to choose a main class for handling your different requests. In the class, you need to annotate method using `@JConnMethod`. For example, say my client sent a message to the server with "TEST" in the request flag, I would have a method annotated as the following:
 
