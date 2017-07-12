@@ -14,6 +14,8 @@ The `JConnData` class is used for wrapping data up and sending it from client to
 
     JConnData.create("MESSAGE").addParam("MESSAGE", "this is a message for the receiving end");
 
+The process of sending these data objects is discussed in later sections.
+
 ### Server
 You need to choose a main class for handling your different requests. In the class, you need to annotate method using `@JConnMethod`. For example, say my client sent a message to the server with "TEST" in the request flag, I would have a method annotated as the following:
 
@@ -69,9 +71,12 @@ Next, you need to register the listener-
         JConnServer.registerListener(this);
     }
 
-To send data to client, Use `JConnServer.sendData()`-
+To send data to client, Use `JConnServer.sendData()`, passing in a JConnData object-
 
     public Server(){
-        JConnServer.sendData(null, JConnData.create("SERVER-MESSAGE").addParam("BODY", "Hello"));
+        JConnServer.sendData(IP, JConnData.create("SERVER-MESSAGE").addParam("BODY", "Hello"));
     }
+
+IP is the IP address of the connected client, you can also pass in null and the data will be sent to all connected clients.
+
 ### Client
