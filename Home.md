@@ -41,10 +41,10 @@ This method will not return any reply to the client, to return a reply, simple c
 The next thing you need to do is in the same class, preferably in the constructor, do the following-
 
     public Server(){
-        JConnServer.start(PORT, this, false);
+        JConnServer.start(4444, this, false);
     }
 
-Where "PORT" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
+Where "4444" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
 
 The next thing to do is to create a class that implements `JConnListener` or use the current class. You will then need to override 3 method `onReceive(JConnData data)`, `onConnectionDrop(JConnEvent event)` and `onConnectionReestablish(JConnEvent event)`-
 
@@ -80,3 +80,9 @@ To send data to client, Use `JConnServer.sendData()`, passing in a JConnData obj
 IP is the IP address of the connected client, you can also pass in null and the data will be sent to all connected clients.
 
 ### Client
+Create a new `JConn` object by doing `JConn conn = new JConn()`. Then connect to the server by doing `conn.connect(IP, PORT);` Where IP is the server address and PORT is the port number-
+
+    public Client(){
+        JConn conn = new JConn();
+        conn.connect("127.0.0.1", 4444);
+    }
