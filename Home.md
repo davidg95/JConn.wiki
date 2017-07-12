@@ -104,4 +104,4 @@ Method 2-
 
 Method 1 will block the calling thread until a reply will be received. Method 2 will allow the calling thread to continue its execution.
 
-Next, similar to the server, create or use a class that implements the JConnListener interface and override its methods. OnReceive(JConnData) is called whenever the server sends data to the client from its JConnServer.sendData() method. onConnectionDrop(JConnEvent) is called whenever the server connection is lost and onConnectionReestablish(JConnEvent) is called whenever the server connection is reestablished. When the connection is lost, the client will attempt to reconnect every second.
+Next, similar to the server, create or use a class that implements the `JConnListener` interface and override its methods. `onReceive(JConnData)` is called whenever the server sends data to the client from its `JConnServer.sendData()` method. `onConnectionDrop(JConnEvent)` is called whenever the server connection is lost and `onConnectionReestablish(JConnEvent)` is called whenever the server connection is reestablished. When the connection is lost, the client will attempt to reconnect every second.
