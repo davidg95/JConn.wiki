@@ -101,3 +101,5 @@ Method 2-
             String message = (String) reply.getReturnValue();
         }
     });
+
+Method 1 will block the calling thread until a reply will be received. Method 2 will allow the calling thread to continue its execution.
