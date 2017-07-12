@@ -4,8 +4,9 @@ JConn is a TCP networking framework for Java.
 
 ## How to use
 
-Import the JConn library into your project. Add the import statement import io.github.davidg95.jconn.*;
+For both client and server, import the JConn library into your project. Add the import statement import io.github.davidg95.jconn.*;
 
+### Server
 You need to choose a main class for handling your different requests. In the class, you need to annotate method using @JConnMethod. For example, say my client sent a message to the server with "TEST" in the request flag, I would have a method annotated as the following:
 
     @JConnMethod("TEST")
@@ -27,3 +28,11 @@ This method will not return any reply to the client, to return a reply, simple c
         return "Received " + message;
     }
 
+The next thing you need to do is in the same class, preferably in the constructor, do the following-
+
+    public Server(){
+        JConnServer.start(PORT, this, false);
+    }
+
+Where "PORT" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
+### Client
