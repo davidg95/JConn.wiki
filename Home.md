@@ -25,5 +25,6 @@ This method will not return any reply to the client, to return a reply, simple c
 @JConnMethod("TEST")
 public String testMethod(@JConnParameter("MESSAGE") String message){
     return "Received " + message;
+
 }
 
