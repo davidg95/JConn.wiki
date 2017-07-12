@@ -90,9 +90,11 @@ Create a new `JConn` object by doing `JConn conn = new JConn()`. Then connect to
 There are two ways to send data from the client, `conn.sendData(JConnData)` which returns the server reply in a JConnData object, and `conn.sendData(JConnData, JConnRunnable)` which returns the reply to the runnable object and executes it when the reply is received- 
 
 Method 1-
+
     String reply = (String) conn.sendData(JConnData.create("TEST").addParam("MESSAGE", "This is a message for the server")).getReturnValue();
 
 Method 2-
+
     conn.sendData(JConnData.create("TEST").addParam("MESSAGE", "This is a message for the server"), new JConnRunnable(){
         @Override
         public void run(JConnData reply){
