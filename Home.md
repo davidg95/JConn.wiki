@@ -52,4 +52,13 @@ The next thing to do is to create a class that implements JConnListener or use t
         
         }
     }
+
+onReceive() is called whenever data is received from a client and there is not a @JConnMethod annotated method to match it up to. onConnectionDrop() is called whenever a client disconnects.
+
+Next, you need to register the listener-
+
+    public Server(){
+        JConnServer.registerListener(this);
+    }
+
 ### Client
