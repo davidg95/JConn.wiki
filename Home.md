@@ -2,7 +2,7 @@
 
 JConn is a TCP networking framework for Java. 
 
-Download- https://jggcomputers.ddns.net/repo/public/JConn/
+Download- <https://jggcomputers.ddns.net/repo/public/JConn/>
 
 ## How to use
 
