@@ -2,7 +2,7 @@
 
 JConn is a TCP networking framework for Java. 
 
-Download- <https://jggcomputers.ddns.net/repo/public/JConn/>
+Download- see "release" section.
 
 JavaDoc- <https://jggcomputers.ddns.net/repo/public/docs/jconn/>
 
@@ -93,7 +93,7 @@ There are two ways to send data from the client, `conn.sendData(JConnData)` whic
 
 Method 1-
 
-    String reply = (String) conn.sendData(JConnData.create("TEST").addParam("MESSAGE", "This is a message for the server")).getReturnValue();
+    String reply = (String) conn.sendData(JConnData.create("TEST").addParam("MESSAGE", "This is a message for the server"));
 
 Method 2-
 
