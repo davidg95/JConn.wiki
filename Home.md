@@ -40,11 +40,14 @@ This method will not return any reply to the client, to return a reply, simple c
         return "Received " + message;
     }
 
-The next thing you need to do is in the same class, preferably in the constructor, do the following-
+To start the server, you need to create a JConnServer instance. In the same class, create a field of type `JConnServer`, and the create an instance by doing `server = JConnServer.start(4444, this, false);`-
 
-    public Server(){
-        JConnServer.start(4444, this, false);
-    }
+    public class Server(){
+        private JConnServer server;
+        
+        public Server(){
+            JConnServer.start(4444, this, false);
+        }
 
 Where "4444" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
 
