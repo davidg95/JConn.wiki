@@ -58,13 +58,17 @@ The next thing to do is to create a class that implements `JConnListener` or use
         public void onReceive(JConnData data){
             
         }
-    
+        
         public void onConnectionDrop(JConnEvent event){
         
         }
-    
+        
         public void onConnectionReestablish(JConnEvent event){
         
+        }
+        
+        public void onServerGracefulEnd(){
+                
         }
     }
 
