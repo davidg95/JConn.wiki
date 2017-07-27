@@ -46,7 +46,7 @@ To start the server, you need to create a JConnServer instance. In the same clas
         private JConnServer server;
         
         public Server(){
-            JConnServer.start(4444, this, false);
+            server = JConnServer.start(4444, this, false);
         }
 
 Where "4444" is the port number to listen on, "this" is a reference to the class that has the annotations, and "false" is indicating that you do not want log output from JConn. Changing false to true will output debug info from JConn.
@@ -77,13 +77,13 @@ The next thing to do is to create a class that implements `JConnListener` or use
 Next, you need to register the listener-
 
     public Server(){
-        JConnServer.registerListener(this);
+        server.registerListener(this);
     }
 
-To send data to client, Use `JConnServer.sendData()`, passing in a JConnData object-
+To send data to client, Use `server.sendData()`, passing in a JConnData object-
 
     public Server(){
-        JConnServer.sendData(IP, JConnData.create("SERVER-MESSAGE").addParam("BODY", "Hello"));
+        server.sendData(IP, JConnData.create("SERVER-MESSAGE").addParam("BODY", "Hello"));
     }
 
 IP is the IP address of the connected client, you can also pass in null and the data will be sent to all connected clients.
